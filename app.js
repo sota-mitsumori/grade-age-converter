@@ -70,6 +70,9 @@ function calculate() {
   tbody.innerHTML = '';
 
   const grades = [
+    '年少さん',
+    '年中さん',
+    '年長さん',
     '小学校 1 年生',
     '小学校 2 年生',
     '小学校 3 年生',
@@ -89,8 +92,9 @@ function calculate() {
   ];
 
   grades.forEach((g, index) => {
-    const yearStart = startYear + index;
-    const yearEnd = startYear + index + 1;
+    // 年少=小1の3年前、年中=2年前、年長=1年前、小1=startYear … なので index 0〜2 は startYear-3,-2,-1
+    const yearStart = startYear + index - 3;
+    const yearEnd = yearStart + 1;
 
     const startDate = new Date(yearStart, 3, 1); // 4/1
     const endDate = new Date(yearEnd, 2, 31); // 3/31
